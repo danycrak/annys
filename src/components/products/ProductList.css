@@ -1,0 +1,32 @@
+.lista-productos__stock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+}
+
+.lista-productos__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.miniatura-producto__enlace {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.miniatura-producto__enlace:hover {
+  color: var(--color-rosa-profundo);
+}
+
+.alerta-stock {
+  margin-bottom: var(--espacio-4);
+}
+
+.alerta-stock__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}

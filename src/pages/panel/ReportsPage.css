@@ -1,0 +1,63 @@
+.resultados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.resultados th,
+.resultados td {
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.resultados th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--color-texto-secundario);
+}
+
+.resultados td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resultados tr.is-total th,
+.resultados tr.is-total td {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.resultados tr.is-final th,
+.resultados tr.is-final td {
+  border-bottom: 0;
+  border-top: 2px solid var(--color-texto);
+  font-size: var(--texto-base);
+}
+
+.datos-informe {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.datos-informe div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.datos-informe div:last-child {
+  border-bottom: 0;
+}
+
+.datos-informe dt {
+  color: var(--color-texto-secundario);
+}
+
+.datos-informe dd {
+  margin: 0;
+  font-weight: 600;
+}

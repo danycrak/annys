@@ -1,0 +1,92 @@
+/*
+ * ANNYS – Tokens de diseño.
+ * Fuente única de colores, tipografías, espacios y sombras.
+ * Los HEX de marca se midieron directamente sobre el logo original (ver BRAND.md).
+ */
+:root {
+  /* --- Colores de marca (tomados del logo) --- */
+  --color-rosa-pastel: #fcc0e4;   /* pincelada detrás del nombre: color principal */
+  --color-rosa-bolsa: #fba3c0;    /* bolsa de compras y líneas decorativas */
+  --color-rosa-destello: #f98dc8; /* destellos: acentos puntuales */
+  --color-negro: #111111;         /* letras y círculo del logo */
+  --color-blanco: #ffffff;
+
+  /* --- Derivados para la interfaz (contraste accesible) --- */
+  --color-rosa-suave: #fde7f3;    /* fondos de sección, chips, hover suave */
+  --color-rosa-fondo: #fffbfd;    /* fondo general de la página */
+  --color-rosa-profundo: #b0306e; /* botón principal y enlaces (blanco encima: 6.0:1) */
+  --color-rosa-profundo-hover: #9c2a61;
+
+  /* --- Neutros --- */
+  --color-texto: #111111;
+  --color-texto-secundario: #4a4a4a;
+  --color-texto-tenue: #6b6b6b;
+  --color-borde: #eadde5;
+  --color-borde-fuerte: #cfc2ca;
+
+  /* --- Estados --- */
+  --color-exito: #1e7a4c;
+  --color-aviso: #8a5a00;
+  --color-error: #b3261e;
+  --color-info: #1f5fa8;
+  --color-whatsapp: #0e7a3e;       /* verde WhatsApp oscurecido: blanco encima 5.4:1 */
+  --color-whatsapp-hover: #0b6533;
+
+  /* --- Tipografías --- */
+  --font-interfaz: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-titulos: 'Poppins', var(--font-interfaz);
+  --font-acento: 'Great Vibes', cursive; /* solo para frases decorativas cortas */
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+  --texto-2xl: 1.75rem;
+  --texto-3xl: clamp(2rem, 4vw + 1rem, 3rem);
+
+  /* --- Espaciado (escala de 4 px) --- */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+  --espacio-8: 4rem;
+
+  /* --- Bordes, sombras y movimiento --- */
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+  --sombra-sm: 0 1px 2px rgba(17, 17, 17, 0.06);
+  --sombra-md: 0 4px 16px rgba(17, 17, 17, 0.08);
+  --sombra-lg: 0 12px 32px rgba(17, 17, 17, 0.12);
+  --foco: 0 0 0 3px rgba(176, 48, 110, 0.35);
+  --transicion: 160ms ease;
+
+  /* --- Superficies (Fase 4) --- */
+  --color-superficie: #ffffff;
+  --color-panel-fondo: #f7f4f6;   /* fondo del área privada, más neutro que el público */
+
+  /* --- Fondos suaves de estado (Fase 4) --- */
+  --color-exito-suave: #e6f4ec;
+  --color-aviso-suave: #fff4dc;
+  --color-error-suave: #fce8e6;
+  --color-info-suave: #e7effa;
+
+  /* --- Controles y capas (Fase 4) --- */
+  --alto-control: 44px;           /* mínimo táctil */
+  --z-header: 10;
+  --z-barra-movil: 30;
+  --z-cajon: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* --- Layout --- */
+  --ancho-max: 1200px;
+  --alto-header: 72px;
+  --ancho-lateral: 264px;
+  --alto-nav-movil: 64px;
+}

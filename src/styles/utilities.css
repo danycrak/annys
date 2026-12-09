@@ -1,0 +1,94 @@
+/* Utilidades de layout reutilizables. */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--espacio-4);
+}
+
+@media (min-width: 768px) {
+  .contenedor {
+    padding-inline: var(--espacio-6);
+  }
+}
+
+.seccion {
+  padding-block: var(--espacio-7);
+}
+
+.texto-acento {
+  font-family: var(--font-acento);
+  font-weight: 400;
+}
+
+.texto-tenue {
+  color: var(--color-texto-tenue);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.grilla-productos {
+  display: grid;
+  gap: var(--espacio-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* celular: 2 columnas */
+}
+
+@media (min-width: 640px) {
+  .grilla-productos {
+    gap: var(--espacio-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grilla-productos {
+    gap: var(--espacio-5);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Cifras alineadas en tablas e indicadores */
+.cifra {
+  font-variant-numeric: tabular-nums;
+}
+
+.texto-exito { color: var(--color-exito); }
+.texto-error { color: var(--color-error); }
+.texto-aviso { color: var(--color-aviso); }
+
+/* Lista horizontal desplazable (chips en móvil) */
+.desplazable-x {
+  display: flex;
+  gap: var(--espacio-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.desplazable-x::-webkit-scrollbar {
+  display: none;
+}
+
+.lista-limpia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grilla-productos__item {
+  display: flex;
+  min-width: 0;
+}
+
+.grilla-productos__item > * {
+  flex: 1;
+}

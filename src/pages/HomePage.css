@@ -1,0 +1,231 @@
+/* --- Encabezado principal: compacto, deja ver los productos enseguida --- */
+.inicio-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(252, 192, 228, 0.55), transparent 45%),
+    linear-gradient(180deg, var(--color-rosa-suave) 0%, var(--color-rosa-fondo) 100%);
+  padding-block: var(--espacio-4);
+}
+
+.inicio-hero__barra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-3);
+  align-items: center;
+}
+
+.inicio-hero__titulo {
+  margin: 0;
+  font-size: var(--texto-2xl);
+  line-height: 1.1;
+  color: var(--color-rosa-profundo);
+}
+
+/* En escritorio la cabecera ya tiene buscador: aquí solo queda el eslogan */
+@media (min-width: 900px) {
+  .inicio-hero {
+    padding-block: var(--espacio-3);
+  }
+
+  .inicio-hero .buscador {
+    display: none;
+  }
+}
+
+.inicio-hero__circulo {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--espacio-2);
+  border-radius: 50%;
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-md), 0 0 0 8px rgba(252, 192, 228, 0.45);
+}
+
+.inicio-hero__circulo .logo {
+  width: 96px;
+  height: auto;
+}
+
+/* --- Secciones --- */
+.inicio-seccion {
+  padding-block: var(--espacio-5);
+}
+
+.inicio-seccion__mas {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espacio-5);
+}
+
+@media (min-width: 768px) {
+  .inicio-seccion {
+    padding-block: var(--espacio-6);
+  }
+}
+
+.inicio-seccion__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-4);
+  margin-bottom: var(--espacio-4);
+}
+
+.inicio-seccion__cabecera h2 {
+  margin: 0;
+  font-size: var(--texto-2xl);
+}
+
+.inicio-seccion__cabecera p {
+  margin: var(--espacio-1) 0 0;
+}
+
+.inicio-seccion__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--alto-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inicio-seccion__ver:hover {
+  text-decoration: underline;
+}
+
+.inicio-categorias {
+  display: grid;
+  gap: var(--espacio-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .inicio-categorias {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--espacio-4);
+  }
+}
+
+.inicio-categorias__esqueleto {
+  border-radius: var(--radio-lg);
+}
+
+/* --- Franja promocional: cómo comprar --- */
+.inicio-promo {
+  margin-block: var(--espacio-4);
+  padding-block: var(--espacio-7);
+  background: var(--color-rosa-pastel);
+}
+
+.inicio-promo h2 {
+  text-align: center;
+  margin-bottom: var(--espacio-5);
+}
+
+.inicio-promo__pasos {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+@media (min-width: 768px) {
+  .inicio-promo__pasos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-4);
+  }
+}
+
+.inicio-promo__paso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  background: var(--color-blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.inicio-promo__paso p {
+  margin: var(--espacio-1) 0 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+
+.inicio-promo__numero {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.inicio-promo__nota {
+  margin: var(--espacio-5) 0 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+.inicio-promo__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-6);
+  text-align: center;
+}
+
+.inicio-promo__descripcion {
+  margin: 0;
+  max-width: 36rem;
+  font-size: var(--texto-lg);
+  color: var(--color-texto-secundario);
+}
+
+/* Nuestros vendedores (Fase 7) */
+.inicio-vendedores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--espacio-3);
+}
+
+.inicio-vendedor {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.inicio-vendedor__inicial {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  color: var(--color-rosa-profundo);
+  background: var(--color-rosa-suave);
+  border-radius: 50%;
+}
+
+.inicio-vendedor__datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  font-size: var(--texto-sm);
+}
+
+.inicio-vendedor__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}

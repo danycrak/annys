@@ -1,0 +1,178 @@
+/* Editor de fotos y subida (Fase 6) */
+.galeria-editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--espacio-3);
+  margin: 0 0 var(--espacio-4);
+  padding: 0;
+  list-style: none;
+}
+
+.galeria-editor__foto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md, 12px);
+}
+
+.galeria-editor__foto--principal {
+  border-color: var(--color-rosa-profundo);
+  box-shadow: 0 0 0 1px var(--color-rosa-profundo);
+}
+
+.galeria-editor__foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--color-rosa-suave);
+}
+
+.galeria-editor__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-1);
+  padding: var(--espacio-2);
+}
+
+.galeria-editor__botones {
+  display: flex;
+  gap: var(--espacio-1);
+  margin-top: auto;
+}
+
+.boton-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-texto);
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.boton-icono:hover:not(:disabled) {
+  background: var(--color-rosa-suave);
+}
+
+.boton-icono:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+.boton-icono:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.boton-icono--peligro {
+  color: var(--color-error);
+}
+
+.boton-icono--peligro:hover:not(:disabled) {
+  background: var(--color-error-suave);
+}
+
+.subir-fotos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.subir-fotos__zona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-5, 24px) var(--espacio-4);
+  text-align: center;
+  color: var(--color-texto-secundario);
+  background: var(--color-rosa-fondo);
+  border: 2px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-md, 12px);
+}
+
+.subir-fotos__zona--activa {
+  border-color: var(--color-rosa-profundo);
+  background: var(--color-rosa-suave);
+}
+
+.subir-fotos__zona--llena {
+  opacity: 0.7;
+}
+
+.subir-fotos__zona--llena .subir-fotos__boton {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.subir-fotos__boton {
+  cursor: pointer;
+}
+
+/* El input queda accesible por teclado, pero invisible: la etiqueta hace de botón. */
+.subir-fotos__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.subir-fotos__input:focus-visible + small,
+.subir-fotos__zona:focus-within .subir-fotos__boton {
+  box-shadow: var(--foco);
+}
+
+.subir-fotos__cola {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subir-fotos__item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-areas: 'vista nombre' 'vista estado';
+  align-items: center;
+  column-gap: var(--espacio-3);
+  padding: var(--espacio-2);
+  font-size: var(--texto-sm);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+}
+
+.subir-fotos__vista {
+  grid-area: vista;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radio-sm);
+}
+
+.subir-fotos__nombre {
+  grid-area: nombre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subir-fotos__estado {
+  grid-area: estado;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+.subir-fotos__item--lista .subir-fotos__estado { color: var(--color-exito); }
+.subir-fotos__item--error .subir-fotos__estado { color: var(--color-error); }

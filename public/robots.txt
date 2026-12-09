@@ -1,0 +1,12 @@
+# ANNYS – Tu bazar online
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /seller
+Disallow: /panel
+Disallow: /perfil
+Disallow: /login
+Disallow: /recuperar-password
+Disallow: /restablecer-password
+Disallow: /diagnostico
+Disallow: /guia-de-estilo

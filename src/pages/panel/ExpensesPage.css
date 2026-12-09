@@ -1,0 +1,22 @@
+.acciones-gasto {
+  display: inline-flex;
+  gap: var(--espacio-1);
+}
+
+.gasto-cerrado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--texto-xs);
+}
+
+.formulario-gasto {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.formulario-gasto__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--espacio-3);
+}

@@ -1,0 +1,113 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control); /* tamaño táctil mínimo recomendado */
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 2px solid transparent;
+  border-radius: var(--radio-pill);
+  font-family: var(--font-interfaz);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion),
+    border-color var(--transicion), transform var(--transicion);
+}
+
+.boton:active {
+  transform: translateY(1px);
+}
+
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+.boton--sm {
+  min-height: 36px;
+  padding: var(--espacio-1) var(--espacio-4);
+  font-size: var(--texto-sm);
+}
+
+.boton--bloque {
+  width: 100%;
+}
+
+.boton--solo-icono {
+  padding: 0;
+  width: var(--alto-control);
+}
+.boton--solo-icono.boton--sm {
+  width: 36px;
+}
+
+.boton__girando {
+  animation: boton-girar 0.9s linear infinite;
+}
+
+@keyframes boton-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boton--primario {
+  background: var(--color-rosa-profundo);
+  color: var(--color-blanco);
+}
+.boton--primario:hover {
+  background: var(--color-rosa-profundo-hover);
+  color: var(--color-blanco);
+}
+
+.boton--secundario {
+  background: var(--color-negro);
+  color: var(--color-blanco);
+}
+.boton--secundario:hover {
+  background: #2b2b2b;
+  color: var(--color-blanco);
+}
+
+.boton--contorno {
+  background: transparent;
+  color: var(--color-negro);
+  border-color: var(--color-negro);
+}
+.boton--contorno:hover {
+  background: var(--color-rosa-suave);
+  color: var(--color-negro);
+}
+
+.boton--whatsapp {
+  background: var(--color-whatsapp);
+  color: var(--color-blanco);
+}
+.boton--whatsapp:hover {
+  background: var(--color-whatsapp-hover);
+  color: var(--color-blanco);
+}
+.boton--fantasma {
+  background: transparent;
+  color: var(--color-texto);
+}
+.boton--fantasma:hover {
+  background: var(--color-rosa-suave);
+  color: var(--color-texto);
+}
+.boton--peligro {
+  background: var(--color-error);
+  color: var(--color-blanco);
+}
+.boton--peligro:hover {
+  background: #941f18;
+  color: var(--color-blanco);
+}

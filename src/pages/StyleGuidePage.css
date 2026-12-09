@@ -1,0 +1,62 @@
+.guia section {
+  margin-top: var(--espacio-7);
+}
+
+.guia__colores {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--espacio-4);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.guia__color {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guia__muestra {
+  height: 72px;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde);
+  margin-bottom: var(--espacio-2);
+}
+
+.guia__tipo {
+  font-size: var(--texto-lg);
+}
+
+.guia__tipo--titulos {
+  font-family: var(--font-titulos);
+  font-size: var(--texto-2xl);
+  font-weight: 600;
+}
+
+.guia__tipo--acento {
+  font-size: 2.5rem;
+  color: var(--color-rosa-profundo);
+  margin: 0;
+}
+
+.guia__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-4);
+}
+
+.guia__formulario {
+  max-width: 480px;
+  padding: var(--espacio-5);
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.guia__pila {
+  display: grid;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}

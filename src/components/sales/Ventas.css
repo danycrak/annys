@@ -1,0 +1,425 @@
+/* Módulo de ventas (Fase 8): historial, formulario, detalle y diálogos. */
+
+.volver-ventas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: 44px;
+  font-size: var(--texto-sm);
+}
+
+.insignias-venta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.enlace-venta {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filtros-ventas input[type='date'].filtro__control {
+  padding: 0 var(--espacio-2);
+}
+
+.filtros-ventas__limpiar {
+  flex: 0 0 auto !important;
+  align-self: flex-end;
+}
+
+/* ---------- Formulario ---------- */
+.form-venta {
+  display: grid;
+  gap: var(--espacio-5);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .form-venta {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .form-venta__lateral {
+    position: sticky;
+    top: var(--espacio-4);
+  }
+}
+
+.form-venta__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  min-width: 0;
+}
+
+.form-venta__grupo {
+  margin: 0;
+  padding: var(--espacio-4);
+  min-width: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.form-venta__grupo legend {
+  padding: 0 var(--espacio-1);
+  font-family: var(--font-titulos);
+  font-weight: 600;
+  font-size: var(--texto-lg);
+}
+
+.form-venta__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--espacio-4);
+}
+
+@media (min-width: 600px) {
+  .form-venta__fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-venta__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.form-venta__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+/* ---------- Selector de productos ---------- */
+.selector-venta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.selector-venta__lineas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea-venta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'producto quitar'
+    'cantidad subtotal'
+    'error error';
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-rosa-fondo);
+}
+
+@media (min-width: 700px) {
+  .linea-venta {
+    grid-template-columns: minmax(0, 1fr) auto 110px auto;
+    grid-template-areas:
+      'producto cantidad subtotal quitar'
+      'error error error error';
+  }
+}
+
+.linea-venta__producto {
+  grid-area: producto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--texto-sm);
+}
+
+.linea-venta__producto strong {
+  font-size: var(--texto-base);
+  overflow-wrap: anywhere;
+}
+
+.linea-venta__cantidad {
+  grid-area: cantidad;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+.linea-venta__input {
+  width: 72px;
+  text-align: center;
+}
+
+.linea-venta__subtotal {
+  grid-area: subtotal;
+  text-align: right;
+  font-weight: 600;
+}
+
+.linea-venta > .boton--fantasma {
+  grid-area: quitar;
+  justify-self: end;
+}
+
+.linea-venta__error {
+  grid-area: error;
+  color: var(--color-error);
+  font-size: var(--texto-xs);
+}
+
+.selector-venta__agregar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.selector-venta__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcion-producto {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.opcion-producto:hover:not(:disabled) {
+  border-color: var(--color-rosa-profundo);
+}
+
+.opcion-producto:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+.opcion-producto > span:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.opcion-producto small {
+  font-size: var(--texto-xs);
+}
+
+.selector-venta__nada,
+.selector-venta__mas {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+/* ---------- Resumen ---------- */
+.resumen-venta {
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.resumen-venta__titulo {
+  margin: 0 0 var(--espacio-3);
+  font-size: var(--texto-lg);
+}
+
+.resumen-venta dl,
+.datos-venta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.resumen-venta dl > div,
+.datos-venta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  font-size: var(--texto-sm);
+}
+
+.resumen-venta dt,
+.datos-venta dt {
+  color: var(--color-texto-secundario);
+}
+
+.resumen-venta dd,
+.datos-venta dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.resumen-venta__total {
+  padding-top: var(--espacio-2);
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--texto-lg) !important;
+  font-weight: 700;
+}
+
+.resumen-venta__total dt {
+  color: var(--color-texto) !important;
+}
+
+.resumen-venta__saldo dd,
+.datos-venta__destacado dd {
+  font-weight: 700;
+  color: var(--color-aviso);
+}
+
+/* ---------- Detalle ---------- */
+.detalle-venta__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin-bottom: var(--espacio-4);
+  font-size: var(--texto-sm);
+}
+
+.detalle-venta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-5);
+}
+
+@media (max-width: 599px) {
+  .detalle-venta__acciones > * {
+    flex: 1 1 100%;
+  }
+}
+
+.detalle-venta__seccion {
+  margin-bottom: var(--espacio-5);
+}
+
+.detalle-venta__privado {
+  margin: var(--espacio-3) 0 0;
+  font-size: var(--texto-xs);
+}
+
+.detalle-venta__notas {
+  margin: var(--espacio-3) 0 0;
+  white-space: pre-line;
+  font-size: var(--texto-sm);
+}
+
+.historial-pagos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-pagos > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+}
+
+.historial-pagos > li.is-anulado .historial-pagos__principal strong {
+  text-decoration: line-through;
+  color: var(--color-texto-tenue);
+}
+
+.historial-pagos__principal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.historial-pagos__anular {
+  align-self: flex-start;
+}
+
+/* ---------- Diálogos ---------- */
+.form-modal-venta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.form-modal-venta fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.form-modal-venta p {
+  margin: 0;
+}
+
+.lista-devolucion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-2);
+  padding: 0;
+  list-style: none;
+}
+
+.lista-devolucion > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+}
+
+.lista-devolucion > li label {
+  flex: 1 1 180px;
+}
+
+.lista-devolucion__input {
+  width: 90px;
+  text-align: center;
+}
+
+.previa-devolucion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  background: var(--color-rosa-fondo);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+}

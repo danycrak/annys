@@ -1,0 +1,18 @@
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: 2px var(--espacio-3);
+  border-radius: var(--radio-pill);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.insignia--neutro { background: #f0ecee; color: var(--color-texto-secundario); }
+.insignia--marca  { background: var(--color-rosa-suave); color: var(--color-rosa-profundo); }
+.insignia--exito  { background: var(--color-exito-suave); color: var(--color-exito); }
+.insignia--aviso  { background: var(--color-aviso-suave); color: var(--color-aviso); }
+.insignia--error  { background: var(--color-error-suave); color: var(--color-error); }
+.insignia--info   { background: var(--color-info-suave); color: var(--color-info); }

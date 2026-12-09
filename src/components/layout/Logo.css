@@ -1,0 +1,10 @@
+.logo {
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--color-blanco);
+}
+
+.logo__enlace {
+  display: inline-flex;
+  border-radius: 50%;
+}

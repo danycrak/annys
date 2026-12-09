@@ -1,0 +1,9 @@
+.layout-publico {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-publico__contenido {
+  flex: 1;
+}

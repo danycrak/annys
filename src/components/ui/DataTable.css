@@ -1,0 +1,126 @@
+.tabla-datos {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  overflow-x: auto; /* tablas anchas: desplazamiento horizontal en tablet/escritorio */
+}
+
+.tabla-datos table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.tabla-datos th,
+.tabla-datos td {
+  padding: var(--espacio-3) var(--espacio-4);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-datos th {
+  background: #fbf6f9;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tabla-datos tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla-datos tbody tr:hover {
+  background: #fdf8fb;
+}
+
+.tabla-datos td.is-principal {
+  white-space: normal;
+  min-width: 180px;
+}
+
+.tabla-datos .is-derecha {
+  text-align: right;
+}
+
+/* Celulares: cada fila es una tarjeta con etiqueta: valor */
+@media (max-width: 719px) {
+  .tabla-datos {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .tabla-datos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .tabla-datos table,
+  .tabla-datos tbody,
+  .tabla-datos tr,
+  .tabla-datos td {
+    display: block;
+  }
+
+  .tabla-datos tbody {
+    display: grid;
+    gap: var(--espacio-3);
+  }
+
+  .tabla-datos tr {
+    padding: var(--espacio-3) var(--espacio-4);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+  }
+
+  .tabla-datos tbody tr:hover {
+    background: var(--color-superficie);
+  }
+
+  .tabla-datos td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-3);
+    padding: var(--espacio-1) 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .tabla-datos td::before {
+    content: attr(data-etiqueta);
+    flex-shrink: 0;
+    color: var(--color-texto-tenue);
+    font-size: var(--texto-xs);
+    text-align: left;
+  }
+
+  .tabla-datos td.is-principal {
+    display: block;
+    padding-bottom: var(--espacio-2);
+    margin-bottom: var(--espacio-1);
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--texto-base);
+  }
+
+  .tabla-datos td.is-principal::before {
+    content: none;
+  }
+
+  .tabla-datos td.is-oculta-movil {
+    display: none;
+  }
+}

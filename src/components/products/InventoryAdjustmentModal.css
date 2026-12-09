@@ -1,0 +1,66 @@
+.form-inventario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.form-inventario__producto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.form-inventario__operaciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.opcion-inventario {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.opcion-inventario input {
+  margin-top: 4px;
+  accent-color: var(--color-rosa-profundo);
+}
+
+.opcion-inventario span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opcion-inventario small {
+  font-size: var(--texto-xs);
+}
+
+.opcion-inventario.is-elegida {
+  border-color: var(--color-rosa-profundo);
+  background: var(--color-rosa-suave);
+}
+
+.form-inventario textarea.campo__control {
+  min-height: 64px;
+  padding-block: var(--espacio-2);
+  resize: vertical;
+}
+
+.form-inventario__vista {
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-panel-fondo);
+}

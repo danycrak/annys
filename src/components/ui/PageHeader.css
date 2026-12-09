@@ -1,0 +1,27 @@
+.encabezado-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-3) var(--espacio-5);
+  margin-bottom: var(--espacio-5);
+}
+
+.encabezado-pagina__textos {
+  min-width: 0;
+}
+
+.encabezado-pagina h1 {
+  margin: 0 0 var(--espacio-1);
+  font-size: var(--texto-2xl);
+}
+
+.encabezado-pagina p {
+  margin: 0;
+}
+
+.encabezado-pagina__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}

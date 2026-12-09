@@ -1,0 +1,40 @@
+.cat-nombre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-weight: 600;
+}
+
+.cat-nombre__icono {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-rosa-suave);
+  color: var(--color-rosa-profundo);
+}
+
+.cat-acciones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.cat-resumen {
+  font-size: var(--texto-sm);
+}
+
+/* Descripción en varias líneas para que las acciones siempre quepan */
+@media (min-width: 720px) {
+  .cat-tabla td:nth-child(2) {
+    white-space: normal;
+    min-width: 180px;
+    max-width: 320px;
+  }
+
+  .cat-tabla td.is-principal {
+    min-width: 170px;
+  }
+}

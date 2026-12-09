@@ -1,0 +1,174 @@
+.tarjeta-producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra-sm);
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.tarjeta-producto:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+
+.tarjeta-producto__imagen {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--color-rosa-suave);
+  overflow: hidden;
+}
+
+.tarjeta-producto__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.tarjeta-producto:hover .tarjeta-producto__imagen img {
+  transform: scale(1.04);
+}
+
+.tarjeta-producto__sin-imagen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-rosa-profundo);
+  opacity: 0.55;
+  background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-rosa-pastel));
+}
+
+.tarjeta-producto__destacado {
+  position: absolute;
+  top: var(--espacio-2);
+  left: var(--espacio-2);
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-sm);
+}
+
+.tarjeta-producto__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  padding: var(--espacio-3);
+}
+
+.tarjeta-producto__cuerpo p {
+  margin: 0;
+}
+
+.tarjeta-producto__categoria {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-rosa-profundo);
+}
+
+.tarjeta-producto__nombre {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-producto__nombre a {
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+/* Toda la tarjeta es clicable sin anidar enlaces */
+.tarjeta-producto__nombre a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tarjeta-producto__nombre a:focus-visible {
+  box-shadow: none;
+}
+
+.tarjeta-producto:has(.tarjeta-producto__nombre a:focus-visible) {
+  box-shadow: var(--foco);
+}
+
+.tarjeta-producto__vendedor {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.tarjeta-producto__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1) var(--espacio-2);
+  margin-top: auto;
+  padding-top: var(--espacio-2);
+}
+
+.tarjeta-producto__precio {
+  font-family: var(--font-titulos);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+}
+
+.tarjeta-producto__accion {
+  position: relative;
+  z-index: 2; /* por encima del enlace que cubre la tarjeta */
+  margin-top: var(--espacio-3);
+}
+
+.tarjeta-producto__accion .whatsapp-no-disponible {
+  font-size: var(--texto-xs);
+}
+
+@media (min-width: 640px) {
+  .tarjeta-producto__cuerpo {
+    padding: var(--espacio-4);
+  }
+  .tarjeta-producto__nombre {
+    font-size: var(--texto-lg);
+  }
+  .tarjeta-producto__precio {
+    font-size: var(--texto-xl);
+  }
+}
+
+/* Esqueleto mientras carga */
+.tarjeta-producto--esqueleto {
+  pointer-events: none;
+}
+.tarjeta-producto--esqueleto .tarjeta-producto__cuerpo {
+  gap: var(--espacio-2);
+}
+
+.tarjeta-producto__descripcion {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tarjeta-producto--agotado .tarjeta-producto__imagen img {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}

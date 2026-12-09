@@ -1,0 +1,2116 @@
+{
+	"rls": [
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "ai_insights",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "audit_logs",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "categories",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "expenses",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "inventory_movements",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "monthly_closings",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "product_images",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "products",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "profiles",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "sale_items",
+			"force_rls": false
+		},
+		{
+			"rls": true,
+			"dueno": "postgres",
+			"tabla": "sales",
+			"force_rls": false
+		}
+	],
+	"auth": {
+		"usuarios_auth": 3,
+		"usuarios_sin_perfil": 0,
+		"perfiles_sin_usuario": 0
+	},
+	"enums": null,
+	"vistas": [
+		{
+			"acl": "{postgres=arwdDxtm/postgres,anon=rDxtm/postgres,authenticated=rDxtm/postgres,service_role=Dxtm/postgres}",
+			"def": " SELECT id,\n    full_name,\n    whatsapp_number\n   FROM profiles\n  WHERE active = true AND role::text = 'seller'::text;",
+			"tipo": "v",
+			"dueno": "postgres",
+			"nombre": "public_seller_contacts",
+			"opciones": [
+				"security_barrier=true"
+			]
+		}
+	],
+	"indices": [
+		{
+			"def": "CREATE INDEX ai_insights_generated_idx ON public.ai_insights USING btree (generated_at)",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_generated_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX ai_insights_pkey ON public.ai_insights USING btree (id)",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_pkey"
+		},
+		{
+			"def": "CREATE INDEX ai_insights_seller_idx ON public.ai_insights USING btree (seller_id)",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_seller_idx"
+		},
+		{
+			"def": "CREATE INDEX audit_logs_created_idx ON public.audit_logs USING btree (created_at)",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_created_idx"
+		},
+		{
+			"def": "CREATE INDEX audit_logs_entity_idx ON public.audit_logs USING btree (entity_type, entity_id)",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_entity_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_pkey"
+		},
+		{
+			"def": "CREATE INDEX audit_logs_user_idx ON public.audit_logs USING btree (user_id)",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_user_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX categories_name_unique_idx ON public.categories USING btree (lower((name)::text))",
+			"tabla": "categories",
+			"nombre": "categories_name_unique_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)",
+			"tabla": "categories",
+			"nombre": "categories_pkey"
+		},
+		{
+			"def": "CREATE INDEX expenses_date_idx ON public.expenses USING btree (expense_date)",
+			"tabla": "expenses",
+			"nombre": "expenses_date_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX expenses_pkey ON public.expenses USING btree (id)",
+			"tabla": "expenses",
+			"nombre": "expenses_pkey"
+		},
+		{
+			"def": "CREATE INDEX expenses_seller_idx ON public.expenses USING btree (seller_id)",
+			"tabla": "expenses",
+			"nombre": "expenses_seller_idx"
+		},
+		{
+			"def": "CREATE INDEX inventory_created_idx ON public.inventory_movements USING btree (created_at)",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_created_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX inventory_movements_pkey ON public.inventory_movements USING btree (id)",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_pkey"
+		},
+		{
+			"def": "CREATE INDEX inventory_product_idx ON public.inventory_movements USING btree (product_id)",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_product_idx"
+		},
+		{
+			"def": "CREATE INDEX inventory_seller_idx ON public.inventory_movements USING btree (seller_id)",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_seller_idx"
+		},
+		{
+			"def": "CREATE INDEX monthly_closings_period_idx ON public.monthly_closings USING btree (period_start)",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_period_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX monthly_closings_pkey ON public.monthly_closings USING btree (id)",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_pkey"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX monthly_closings_seller_period_idx ON public.monthly_closings USING btree (seller_id, period_start, period_end)",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_seller_period_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX product_images_pkey ON public.product_images USING btree (id)",
+			"tabla": "product_images",
+			"nombre": "product_images_pkey"
+		},
+		{
+			"def": "CREATE INDEX product_images_product_idx ON public.product_images USING btree (product_id)",
+			"tabla": "product_images",
+			"nombre": "product_images_product_idx"
+		},
+		{
+			"def": "CREATE INDEX products_active_idx ON public.products USING btree (active)",
+			"tabla": "products",
+			"nombre": "products_active_idx"
+		},
+		{
+			"def": "CREATE INDEX products_category_idx ON public.products USING btree (category_id)",
+			"tabla": "products",
+			"nombre": "products_category_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)",
+			"tabla": "products",
+			"nombre": "products_pkey"
+		},
+		{
+			"def": "CREATE INDEX products_seller_idx ON public.products USING btree (seller_id)",
+			"tabla": "products",
+			"nombre": "products_seller_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX profiles_email_key ON public.profiles USING btree (email)",
+			"tabla": "profiles",
+			"nombre": "profiles_email_key"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)",
+			"tabla": "profiles",
+			"nombre": "profiles_pkey"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX sale_items_pkey ON public.sale_items USING btree (id)",
+			"tabla": "sale_items",
+			"nombre": "sale_items_pkey"
+		},
+		{
+			"def": "CREATE INDEX sale_items_product_idx ON public.sale_items USING btree (product_id)",
+			"tabla": "sale_items",
+			"nombre": "sale_items_product_idx"
+		},
+		{
+			"def": "CREATE INDEX sale_items_sale_idx ON public.sale_items USING btree (sale_id)",
+			"tabla": "sale_items",
+			"nombre": "sale_items_sale_idx"
+		},
+		{
+			"def": "CREATE INDEX sales_date_idx ON public.sales USING btree (sale_date)",
+			"tabla": "sales",
+			"nombre": "sales_date_idx"
+		},
+		{
+			"def": "CREATE INDEX sales_payment_status_idx ON public.sales USING btree (payment_status)",
+			"tabla": "sales",
+			"nombre": "sales_payment_status_idx"
+		},
+		{
+			"def": "CREATE UNIQUE INDEX sales_pkey ON public.sales USING btree (id)",
+			"tabla": "sales",
+			"nombre": "sales_pkey"
+		},
+		{
+			"def": "CREATE INDEX sales_seller_idx ON public.sales USING btree (seller_id)",
+			"tabla": "sales",
+			"nombre": "sales_seller_idx"
+		}
+	],
+	"storage": {
+		"buckets": null,
+		"objetos_por_bucket": null
+	},
+	"generado": "2026-12-07T03:57:36.546804+00:00",
+	"perfiles": [
+		{
+			"id": "f5b94f30-77db-4d0d-995d-658fe1fdf20e",
+			"rol": "admin",
+			"activo": true,
+			"nombre": "Daniel Armijos",
+			"tiene_whatsapp": false,
+			"usuario_auth_existe": true
+		},
+		{
+			"id": "21e7b300-b488-4f63-8dcf-5a90f886abca",
+			"rol": "seller",
+			"activo": true,
+			"nombre": "Any",
+			"tiene_whatsapp": false,
+			"usuario_auth_existe": true
+		},
+		{
+			"id": "5b7e6b1a-4ff0-4977-b00d-830da40d568b",
+			"rol": "seller",
+			"activo": true,
+			"nombre": "Even",
+			"tiene_whatsapp": false,
+			"usuario_auth_existe": true
+		}
+	],
+	"triggers": [
+		{
+			"def": "CREATE TRIGGER protect_objects_delete BEFORE DELETE ON storage.objects FOR EACH STATEMENT EXECUTE FUNCTION storage.protect_delete()",
+			"tabla": "objects",
+			"activo": "O",
+			"nombre": "protect_objects_delete",
+			"esquema": "storage"
+		}
+	],
+	"funciones": [
+		{
+			"acl": "{postgres=X/postgres,authenticated=X/postgres,anon=X/postgres}",
+			"args": "",
+			"dueno": "postgres",
+			"config": [
+				"search_path=\"\""
+			],
+			"nombre": "current_user_role",
+			"retorna": "text",
+			"definicion": "CREATE OR REPLACE FUNCTION public.current_user_role()\n RETURNS text\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n    SELECT p.role\r\n    FROM public.profiles AS p\r\n    WHERE p.id = (SELECT auth.uid())\r\n    LIMIT 1;\r\n$function$\n",
+			"volatilidad": "s",
+			"security_definer": true
+		},
+		{
+			"acl": "{postgres=X/postgres,authenticated=X/postgres,anon=X/postgres}",
+			"args": "",
+			"dueno": "postgres",
+			"config": [
+				"search_path=\"\""
+			],
+			"nombre": "is_admin",
+			"retorna": "boolean",
+			"definicion": "CREATE OR REPLACE FUNCTION public.is_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n    SELECT COALESCE(\r\n        public.current_user_role() = 'admin',\r\n        false\r\n    );\r\n$function$\n",
+			"volatilidad": "s",
+			"security_definer": true
+		},
+		{
+			"acl": null,
+			"args": "",
+			"dueno": "postgres",
+			"config": [
+				"search_path=pg_catalog"
+			],
+			"nombre": "rls_auto_enable",
+			"retorna": "event_trigger",
+			"definicion": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n",
+			"volatilidad": "v",
+			"security_definer": true
+		}
+	],
+	"politicas": [
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "ai_insights",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "ai_insights_owner_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "ai_insights",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "ai_insights_owner_update",
+			"comando": "UPDATE",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "categories",
+			"using": "is_admin()",
+			"nombre": "categories_admin_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "is_admin()"
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "categories",
+			"using": "((active = true) OR is_admin())",
+			"nombre": "categories_authenticated_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"anon"
+			],
+			"tabla": "categories",
+			"using": "(active = true)",
+			"nombre": "categories_public_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "expenses",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "expenses_owner_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "inventory_movements",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "inventory_movements_owner_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "monthly_closings",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "monthly_closings_owner_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "product_images",
+			"using": "(EXISTS ( SELECT 1\n   FROM products p\n  WHERE ((p.id = product_images.product_id) AND ((p.seller_id = ( SELECT auth.uid() AS uid)) OR is_admin()))))",
+			"nombre": "product_images_authenticated_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "(EXISTS ( SELECT 1\n   FROM products p\n  WHERE ((p.id = product_images.product_id) AND ((p.seller_id = ( SELECT auth.uid() AS uid)) OR is_admin()))))"
+		},
+		{
+			"roles": [
+				"anon"
+			],
+			"tabla": "product_images",
+			"using": "(EXISTS ( SELECT 1\n   FROM products p\n  WHERE ((p.id = product_images.product_id) AND (p.active = true))))",
+			"nombre": "product_images_public_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "products",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "products_authenticated_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "products",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "products_owner_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+		},
+		{
+			"roles": [
+				"anon"
+			],
+			"tabla": "products",
+			"using": "(active = true)",
+			"nombre": "products_public_catalog",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "profiles",
+			"using": "((id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "profiles_authenticated_read",
+			"comando": "SELECT",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": null
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "profiles",
+			"using": "((id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "profiles_owner_update",
+			"comando": "UPDATE",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "((id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "sale_items",
+			"using": "(EXISTS ( SELECT 1\n   FROM sales s\n  WHERE ((s.id = sale_items.sale_id) AND ((s.seller_id = ( SELECT auth.uid() AS uid)) OR is_admin()))))",
+			"nombre": "sale_items_owner_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "(EXISTS ( SELECT 1\n   FROM sales s\n  WHERE ((s.id = sale_items.sale_id) AND ((s.seller_id = ( SELECT auth.uid() AS uid)) OR is_admin()))))"
+		},
+		{
+			"roles": [
+				"authenticated"
+			],
+			"tabla": "sales",
+			"using": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+			"nombre": "sales_owner_manage",
+			"comando": "ALL",
+			"esquema": "public",
+			"permisiva": "PERMISSIVE",
+			"with_check": "((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+		}
+	],
+	"categorias": null,
+	"secuencias": null,
+	"conteo_filas": {
+		"sales": 0,
+		"expenses": 0,
+		"products": 0,
+		"profiles": 3,
+		"audit_logs": 0,
+		"categories": 0,
+		"sale_items": 0,
+		"ai_insights": 0,
+		"product_images": 0,
+		"monthly_closings": 0,
+		"inventory_movements": 0
+	},
+	"restricciones": [
+		{
+			"def": "CHECK (((priority)::text = ANY ((ARRAY['low'::character varying, 'normal'::character varying, 'high'::character varying, 'critical'::character varying])::text[])))",
+			"tipo": "c",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_priority_check"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "ai_insights",
+			"nombre": "ai_insights_pkey"
+		},
+		{
+			"def": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_user_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "audit_logs",
+			"nombre": "audit_logs_pkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "categories",
+			"nombre": "categories_pkey"
+		},
+		{
+			"def": "CHECK ((amount > (0)::numeric))",
+			"tipo": "c",
+			"tabla": "expenses",
+			"nombre": "expenses_amount_check"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "expenses",
+			"nombre": "expenses_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "expenses",
+			"nombre": "expenses_pkey"
+		},
+		{
+			"def": "CHECK (((movement_type)::text = ANY ((ARRAY['entry'::character varying, 'exit'::character varying, 'adjustment'::character varying, 'sale'::character varying, 'return'::character varying])::text[])))",
+			"tipo": "c",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_movement_type_check"
+		},
+		{
+			"def": "CHECK ((new_stock >= 0))",
+			"tipo": "c",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_new_stock_check"
+		},
+		{
+			"def": "CHECK ((previous_stock >= 0))",
+			"tipo": "c",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_previous_stock_check"
+		},
+		{
+			"def": "CHECK ((quantity > 0))",
+			"tipo": "c",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_quantity_check"
+		},
+		{
+			"def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_product_id_fkey"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "inventory_movements",
+			"nombre": "inventory_movements_pkey"
+		},
+		{
+			"def": "CHECK ((amount_collected >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_amount_collected_check"
+		},
+		{
+			"def": "CHECK ((amount_pending >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_amount_pending_check"
+		},
+		{
+			"def": "CHECK ((period_end >= period_start))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_check"
+		},
+		{
+			"def": "CHECK ((total_cost >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_total_cost_check"
+		},
+		{
+			"def": "CHECK ((total_expenses >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_total_expenses_check"
+		},
+		{
+			"def": "CHECK ((total_sales >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_total_sales_check"
+		},
+		{
+			"def": "FOREIGN KEY (closed_by) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_closed_by_fkey"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "monthly_closings",
+			"nombre": "monthly_closings_pkey"
+		},
+		{
+			"def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "product_images",
+			"nombre": "product_images_product_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "product_images",
+			"nombre": "product_images_pkey"
+		},
+		{
+			"def": "CHECK ((cost_price >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "products",
+			"nombre": "products_cost_price_check"
+		},
+		{
+			"def": "CHECK ((minimum_stock >= 0))",
+			"tipo": "c",
+			"tabla": "products",
+			"nombre": "products_minimum_stock_check"
+		},
+		{
+			"def": "CHECK ((sale_price >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "products",
+			"nombre": "products_sale_price_check"
+		},
+		{
+			"def": "CHECK ((stock >= 0))",
+			"tipo": "c",
+			"tabla": "products",
+			"nombre": "products_stock_check"
+		},
+		{
+			"def": "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "products",
+			"nombre": "products_category_id_fkey"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "products",
+			"nombre": "products_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "products",
+			"nombre": "products_pkey"
+		},
+		{
+			"def": "CHECK (((role)::text = ANY ((ARRAY['admin'::character varying, 'seller'::character varying])::text[])))",
+			"tipo": "c",
+			"tabla": "profiles",
+			"nombre": "profiles_role_check"
+		},
+		{
+			"def": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "profiles",
+			"nombre": "profiles_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "profiles",
+			"nombre": "profiles_pkey"
+		},
+		{
+			"def": "UNIQUE (email)",
+			"tipo": "u",
+			"tabla": "profiles",
+			"nombre": "profiles_email_key"
+		},
+		{
+			"def": "CHECK ((line_total = ((quantity)::numeric * unit_price)))",
+			"tipo": "c",
+			"tabla": "sale_items",
+			"nombre": "sale_items_check"
+		},
+		{
+			"def": "CHECK ((line_total >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sale_items",
+			"nombre": "sale_items_line_total_check"
+		},
+		{
+			"def": "CHECK ((quantity > 0))",
+			"tipo": "c",
+			"tabla": "sale_items",
+			"nombre": "sale_items_quantity_check"
+		},
+		{
+			"def": "CHECK ((unit_cost >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sale_items",
+			"nombre": "sale_items_unit_cost_check"
+		},
+		{
+			"def": "CHECK ((unit_price >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sale_items",
+			"nombre": "sale_items_unit_price_check"
+		},
+		{
+			"def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "sale_items",
+			"nombre": "sale_items_product_id_fkey"
+		},
+		{
+			"def": "FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "sale_items",
+			"nombre": "sale_items_sale_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "sale_items",
+			"nombre": "sale_items_pkey"
+		},
+		{
+			"def": "CHECK ((amount_paid >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_amount_paid_check"
+		},
+		{
+			"def": "CHECK ((discount <= subtotal))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_check"
+		},
+		{
+			"def": "CHECK ((total = (subtotal - discount)))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_check1"
+		},
+		{
+			"def": "CHECK ((discount >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_discount_check"
+		},
+		{
+			"def": "CHECK (((payment_status)::text = ANY ((ARRAY['pending'::character varying, 'partial'::character varying, 'paid'::character varying])::text[])))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_payment_status_check"
+		},
+		{
+			"def": "CHECK (((sale_status)::text = ANY ((ARRAY['completed'::character varying, 'cancelled'::character varying, 'returned'::character varying])::text[])))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_sale_status_check"
+		},
+		{
+			"def": "CHECK ((subtotal >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_subtotal_check"
+		},
+		{
+			"def": "CHECK ((total >= (0)::numeric))",
+			"tipo": "c",
+			"tabla": "sales",
+			"nombre": "sales_total_check"
+		},
+		{
+			"def": "FOREIGN KEY (seller_id) REFERENCES profiles(id) ON DELETE RESTRICT",
+			"tipo": "f",
+			"tabla": "sales",
+			"nombre": "sales_seller_id_fkey"
+		},
+		{
+			"def": "PRIMARY KEY (id)",
+			"tipo": "p",
+			"tabla": "sales",
+			"nombre": "sales_pkey"
+		}
+	],
+	"migraciones_cli": null,
+	"permisos_tablas": [
+		{
+			"rol": "authenticated",
+			"tabla": "ai_insights",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "categories",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "categories",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "categories",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "categories",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "expenses",
+			"privilegio": "DELETE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "expenses",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "expenses",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "expenses",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "inventory_movements",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "monthly_closings",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "product_images",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "product_images",
+			"privilegio": "DELETE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "product_images",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "product_images",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "product_images",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "products",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "products",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "products",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "profiles",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "public_seller_contacts",
+			"privilegio": "REFERENCES"
+		},
+		{
+			"rol": "anon",
+			"tabla": "public_seller_contacts",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "public_seller_contacts",
+			"privilegio": "TRIGGER"
+		},
+		{
+			"rol": "anon",
+			"tabla": "public_seller_contacts",
+			"privilegio": "TRUNCATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "public_seller_contacts",
+			"privilegio": "REFERENCES"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "public_seller_contacts",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "public_seller_contacts",
+			"privilegio": "TRIGGER"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "public_seller_contacts",
+			"privilegio": "TRUNCATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sale_items",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sale_items",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sale_items",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sales",
+			"privilegio": "INSERT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sales",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "sales",
+			"privilegio": "UPDATE"
+		}
+	],
+	"tablas_columnas": {
+		"sales": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "sale_date",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "customer_name",
+				"tipo": "character varying(150)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "customer_phone",
+				"tipo": "character varying(30)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "subtotal",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "discount",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "total",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "amount_paid",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "payment_status",
+				"tipo": "character varying(20)",
+				"default": "'pending'::character varying",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "payment_method",
+				"tipo": "character varying(30)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "sale_status",
+				"tipo": "character varying(20)",
+				"default": "'completed'::character varying",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "notes",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "updated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"expenses": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "description",
+				"tipo": "character varying(200)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "expense_category",
+				"tipo": "character varying(100)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "amount",
+				"tipo": "numeric(12,2)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "expense_date",
+				"tipo": "date",
+				"default": "CURRENT_DATE",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "payment_method",
+				"tipo": "character varying(30)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "receipt_path",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "notes",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "updated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"products": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "category_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "name",
+				"tipo": "character varying(180)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "description",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "cost_price",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "sale_price",
+				"tipo": "numeric(12,2)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "stock",
+				"tipo": "integer",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "minimum_stock",
+				"tipo": "integer",
+				"default": "1",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "active",
+				"tipo": "boolean",
+				"default": "true",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "featured",
+				"tipo": "boolean",
+				"default": "false",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "updated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"profiles": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "full_name",
+				"tipo": "character varying(120)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "email",
+				"tipo": "character varying(255)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "phone",
+				"tipo": "character varying(30)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "whatsapp_number",
+				"tipo": "character varying(30)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "role",
+				"tipo": "character varying(20)",
+				"default": "'seller'::character varying",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "active",
+				"tipo": "boolean",
+				"default": "true",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "updated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"audit_logs": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "user_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "action",
+				"tipo": "character varying(100)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "entity_type",
+				"tipo": "character varying(100)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "entity_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "old_data",
+				"tipo": "jsonb",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "new_data",
+				"tipo": "jsonb",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "ip_address",
+				"tipo": "inet",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"categories": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "name",
+				"tipo": "character varying(100)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "description",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "icon",
+				"tipo": "character varying(60)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "active",
+				"tipo": "boolean",
+				"default": "true",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "updated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"sale_items": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "sale_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "product_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "product_name",
+				"tipo": "character varying(180)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "quantity",
+				"tipo": "integer",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "unit_price",
+				"tipo": "numeric(12,2)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "unit_cost",
+				"tipo": "numeric(12,2)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "line_total",
+				"tipo": "numeric(12,2)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"ai_insights": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "insight_type",
+				"tipo": "character varying(50)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "title",
+				"tipo": "character varying(180)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "description",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "priority",
+				"tipo": "character varying(20)",
+				"default": "'normal'::character varying",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "data_reference",
+				"tipo": "jsonb",
+				"default": "'{}'::jsonb",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "generated_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "expires_at",
+				"tipo": "timestamp with time zone",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "is_read",
+				"tipo": "boolean",
+				"default": "false",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "is_dismissed",
+				"tipo": "boolean",
+				"default": "false",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"product_images": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "product_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "storage_path",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "is_primary",
+				"tipo": "boolean",
+				"default": "false",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "sort_order",
+				"tipo": "integer",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		],
+		"monthly_closings": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "period_start",
+				"tipo": "date",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "period_end",
+				"tipo": "date",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "total_sales",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "total_cost",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "gross_profit",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "total_expenses",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "net_profit",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "amount_collected",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "amount_pending",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "inventory_value",
+				"tipo": "numeric(12,2)",
+				"default": "0",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "snapshot",
+				"tipo": "jsonb",
+				"default": "'{}'::jsonb",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "closed_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "closed_by",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			}
+		],
+		"inventory_movements": [
+			{
+				"col": "id",
+				"tipo": "uuid",
+				"default": "gen_random_uuid()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "product_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "seller_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "movement_type",
+				"tipo": "character varying(20)",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "quantity",
+				"tipo": "integer",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "previous_stock",
+				"tipo": "integer",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "new_stock",
+				"tipo": "integer",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			},
+			{
+				"col": "description",
+				"tipo": "text",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "reference_id",
+				"tipo": "uuid",
+				"default": null,
+				"generada": null,
+				"identity": null,
+				"not_null": false
+			},
+			{
+				"col": "created_at",
+				"tipo": "timestamp with time zone",
+				"default": "now()",
+				"generada": null,
+				"identity": null,
+				"not_null": true
+			}
+		]
+	},
+	"version_postgres": "17.12",
+	"permisos_columnas_extra": [
+		{
+			"rol": "authenticated",
+			"tabla": "ai_insights",
+			"columna": "is_dismissed",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "ai_insights",
+			"columna": "is_read",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "active",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "category_id",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "created_at",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "description",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "featured",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "id",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "name",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "sale_price",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "seller_id",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "stock",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "anon",
+			"tabla": "products",
+			"columna": "updated_at",
+			"privilegio": "SELECT"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "profiles",
+			"columna": "full_name",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "profiles",
+			"columna": "phone",
+			"privilegio": "UPDATE"
+		},
+		{
+			"rol": "authenticated",
+			"tabla": "profiles",
+			"columna": "whatsapp_number",
+			"privilegio": "UPDATE"
+		}
+	]
+}

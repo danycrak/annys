@@ -1,0 +1,133 @@
+/* Pantallas de acceso: iniciar sesión, recuperar y restablecer contraseña. */
+.acceso {
+  min-height: calc(100vh - var(--alto-header) - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4);
+  background:
+    radial-gradient(circle at 15% 10%, var(--color-rosa-suave) 0, transparent 45%),
+    radial-gradient(circle at 85% 90%, var(--color-rosa-suave) 0, transparent 40%);
+}
+
+.acceso__tarjeta {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+  padding: var(--espacio-6) var(--espacio-5);
+}
+
+@media (min-width: 480px) {
+  .acceso__tarjeta {
+    padding: var(--espacio-7) var(--espacio-6);
+  }
+}
+
+.acceso__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-5);
+}
+
+.acceso__eslogan {
+  font-family: var(--font-titulos);
+  font-size: var(--texto-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+}
+
+.acceso__titulo {
+  font-size: var(--texto-2xl);
+  text-align: center;
+  margin: 0;
+}
+
+.acceso__subtitulo {
+  text-align: center;
+  color: var(--color-texto-tenue);
+  margin: var(--espacio-2) 0 0;
+  font-size: var(--texto-sm);
+}
+
+.acceso__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-5);
+}
+
+.acceso__boton {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--espacio-2);
+}
+
+.acceso__enlace-derecha {
+  text-align: right;
+  font-size: var(--texto-sm);
+  margin-top: calc(var(--espacio-2) * -1);
+}
+
+.acceso__pie {
+  font-size: var(--texto-sm);
+}
+
+/* Contraseña con botón mostrar/ocultar */
+.campo-password {
+  position: relative;
+}
+
+.campo-password .campo__control {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.campo-password__boton {
+  position: absolute;
+  top: 50%;
+  right: var(--espacio-2);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto-tenue);
+  cursor: pointer;
+}
+
+.campo-password__boton:hover {
+  color: var(--color-rosa-profundo);
+  background: var(--color-rosa-suave);
+}
+
+.campo-password__boton:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+/* Acceso denegado / cuenta inactiva */
+.mensaje-acceso {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.mensaje-acceso__icono {
+  color: var(--color-rosa-profundo);
+}
