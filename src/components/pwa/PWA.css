@@ -1,0 +1,91 @@
+/* PWA (Fase 12): avisos globales y botón "Instalar app". */
+.pwa-aviso {
+  position: fixed;
+  inset-inline: var(--espacio-3);
+  bottom: calc(var(--espacio-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  font-size: var(--texto-sm);
+  line-height: 1.4;
+}
+
+.pwa-aviso--sin-red {
+  background: var(--color-negro);
+  color: var(--color-blanco);
+  border: 2px solid var(--color-rosa-pastel);
+}
+
+.pwa-aviso--version {
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.pwa-aviso svg {
+  flex-shrink: 0;
+}
+
+.pwa-aviso span {
+  flex: 1;
+}
+
+.pwa-aviso__boton {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-rosa-profundo);
+  color: var(--color-blanco);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-aviso__boton:hover {
+  background: var(--color-rosa-profundo-hover);
+}
+
+/* En el panel del celular hay una barra inferior: los avisos van encima de ella. */
+@media (max-width: 1023px) {
+  .panel .pwa-aviso,
+  body:has(.panel) .pwa-aviso {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.pwa-instalar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-instalar:hover {
+  background: rgb(252 192 228 / 0.15);
+}
+
+.pwa-pasos {
+  display: grid;
+  gap: var(--espacio-3);
+  padding-inline-start: var(--espacio-5);
+  line-height: 1.6;
+}
+
+.pwa-pasos svg {
+  vertical-align: -3px;
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { LogOut, X } from 'lucide-react'
 import Logo from '@/components/layout/Logo.jsx'
+import BotonInstalar from '@/components/pwa/BotonInstalar.jsx'
 import { gruposPanel } from './navegacion.js'
 
 const NOMBRE_ROL = { admin: 'Administrador', seller: 'Vendedor' }
@@ -59,6 +60,8 @@ export default function Sidebar({ profile, role, abierto, onCerrar, onSalir, sal
           </div>
         ))}
       </nav>
+
+      <BotonInstalar className="panel__instalar" />
 
       <button type="button" className="panel__salir" onClick={onSalir} disabled={saliendo}>
         <LogOut size={18} aria-hidden="true" />

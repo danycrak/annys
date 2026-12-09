@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Heart, MessageCircle, Search, ShieldCheck } from 'lucide-react'
 import Logo from '@/components/layout/Logo.jsx'
+import BotonInstalar from '@/components/pwa/BotonInstalar.jsx'
 import { BRAND } from '@/config/brand.js'
 import { PATHS } from '@/routes/paths.js'
 import './Footer.css'
@@ -49,6 +50,7 @@ export default function Footer() {
               <Link to={PATHS.login}>Acceso vendedores</Link>
             </li>
           </ul>
+          <BotonInstalar className="footer__instalar" />
         </nav>
       </div>
 

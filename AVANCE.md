@@ -14,8 +14,8 @@
 | 8 | Ventas, pagos e inventario | ✅ Aprobada (aplicada en producción) |
 | 9 | Reportes, rentabilidad y cierres mensuales | ✅ Aplicada en producción |
 | 10 | ANNYS AI | ⏸️ Implementada y apagada por decisión (9-dic-2026) |
-| 11 | Publicación web y despliegue en Vercel | 🔧 Código y guías listos; falta subir a GitHub y desplegar |
-| 12 | Se definirá con su prompt | ⏳ Pendiente |
+| 11 | Publicación web y despliegue en Vercel | ✅ Publicada en Vercel (Hobby) y probada en producción por el equipo (9-dic-2026) |
+| 12 | Aplicación instalable (PWA) | 🔧 Implementada y probada en réplica; falta publicar y probar en un Android real |
 
 ## Fase 1 · Arquitectura, identidad visual y configuración inicial
 
@@ -449,3 +449,32 @@ la cuenta `danycrak`, publicar sin SMTP propio por ahora, la IA sigue apagada.
 2. Site URL y Redirect URLs en Supabase (`DOCUMENTACION_PRODUCCION_SUPABASE.md`).
 3. Pruebas reales `PRUEBAS_PRODUCCION.md` y `CHECKLIST_PUBLICACION.md`.
 4. Antes de anunciar la tienda: Vercel Pro; más adelante SMTP propio y dominio.
+
+### Cierre (9-dic-2026)
+El equipo subió el proyecto a GitHub (`danycrak`), lo publicó en Vercel y confirmó en producción: inicio de sesión
+con los usuarios, subida de imágenes y edición funcionan. Pendiente: pasar a Vercel Pro antes de anunciar la tienda.
+
+## Fase 12 · Aplicación instalable (PWA)
+
+**Fecha:** 9 de diciembre de 2026 · **Estado:** implementada; falta `git push` y la prueba en un celular real.
+
+### Decisión
+`DIAGNOSTICO_FASE_12.md`: no hace falta app de Google Play por ahora; PWA instalable. Aprobado "Aprobar todo"
+(P12-01…P12-08).
+
+### Realizado
+- Manifiesto con accesos directos (Catálogo, Mis productos, Nueva venta) e íconos maskable generados del logo.
+- Service worker escrito a mano (`public/sw.js`), sin dependencias nuevas: guarda solo los archivos de la app y las fotos públicas; **nunca** la API de Supabase ni datos privados.
+- Aviso "Hay una versión nueva · Actualizar", aviso "Sin conexión", botón "Instalar app" (Android, computadora e instrucciones para iPhone), recarga automática si una pantalla falla por versión vieja.
+- `vercel.json`: `sw.js` y manifiesto sin caché. `index.html`: manifiesto y metas de iPhone.
+- Documentación: `DOCUMENTACION_PWA.md`, `PRUEBAS_FASE_12.md`.
+
+### Ejecutado (réplica local)
+| Prueba | Resultado |
+|---|---|
+| PWA (instalable, caché, sin conexión, actualización, iPhone) | ✅ 23/23 |
+| Build de producción F11 y middleware | ✅ 24/24 y 13/13 |
+| Regresión navegador F9–F3 | ✅ 62, 49, 63, 72, 48, 72, 42 |
+
+### Pendiente (equipo)
+`git add .`, `git commit`, `git push` y las pruebas A-01…A-10 de `PRUEBAS_FASE_12.md` en un Android.

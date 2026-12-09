@@ -320,3 +320,9 @@
     padding: 0;
   }
 }
+
+/* Fase 12: botón "Instalar app" del menú lateral */
+.panel__instalar {
+  margin: var(--espacio-3) var(--espacio-4) 0;
+  justify-content: center;
+}

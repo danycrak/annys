@@ -107,3 +107,9 @@
   color: var(--color-rosa-destello);
   fill: currentColor;
 }
+
+/* Fase 12: botón "Instalar app" (solo aparece si el navegador lo permite) */
+.footer__instalar {
+  margin-top: var(--espacio-4);
+  color: var(--color-blanco);
+}
